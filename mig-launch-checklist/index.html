@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MIG Launch Checklist</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--card:#19263a;--line:#304158;--text:#f3f6fb;--muted:#aab7c9;--accent:#e8ad83;--done:#8dc6a8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#1a2b42,#101827 55%);font:16px/1.5 system-ui,Arial,sans-serif;color:var(--text);min-height:100vh;padding:32px 16px}.wrap{max-width:720px;margin:0 auto}.brand{font-size:13px;letter-spacing:.16em;color:var(--accent);font-weight:800}.panel{margin-top:22px;background:#19263aee;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 18px 60px #0003}h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:8px 0 12px}p{color:var(--muted)}.progress{height:9px;background:#304158;border-radius:99px;overflow:hidden;margin:20px 0 8px}.bar{height:100%;width:0;background:var(--done);transition:width .2s}.count{font-size:13px;color:var(--muted)}ul{list-style:none;padding:0;margin:24px 0 0}li{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line)}input{width:20px;height:20px;accent-color:#8dc6a8;flex:none;margin-top:2px}label{cursor:pointer;flex:1}li.done label{text-decoration:line-through;color:#8da0b7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}button{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 14px;border-radius:9px;font:inherit;cursor:pointer}button.primary{background:var(--accent);color:#172033;border-color:var(--accent);font-weight:700}footer{margin:22px 4px;color:var(--muted);font-size:12px}@media(max-width:480px){.panel{padding:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">MIG · MODERN INNOVATION GROUP</div>
+  <section class="panel">
+    <div class="brand">A SIMPLE STARTER PROJECT</div>
+    <h1>MIG Launch Checklist</h1>
+    <p>A small interactive checklist for planning the next steps of a project. Tick items as you complete them. Your progress is saved in this browser.</p>
+    <div class="progress" aria-label="Completion progress"><div class="bar" id="bar"></div></div>
+    <div class="count" id="count" aria-live="polite">0 of 5 completed</div>
+    <ul id="tasks">
+      <li><input type="checkbox" id="t1"><label for="t1">Write down the problem this project should solve</label></li>
+      <li><input type="checkbox" id="t2"><label for="t2">Describe who the project is for</label></li>
+      <li><input type="checkbox" id="t3"><label for="t3">Choose one small feature to build first</label></li>
+      <li><input type="checkbox" id="t4"><label for="t4">Test the project in a browser</label></li>
+      <li><input type="checkbox" id="t5"><label for="t5">Write a short progress note</label></li>
+    </ul>
+    <div class="actions">
+      <button class="primary" id="reset">Reset checklist</button>
+      <button id="all">Mark all complete</button>
+    </div>
+  </section>
+  <footer>Built as a beginner-friendly HTML, CSS and JavaScript project · MIG</footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[type="checkbox"]')];
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+function render(){let n=boxes.filter(x=>x.checked).length;bar.style.width=(n/boxes.length*100)+'%';count.textContent=n+' of '+boxes.length+' completed';boxes.forEach(x=>x.closest('li').classList.toggle('done',x.checked));localStorage.setItem('mig-checklist',JSON.stringify(boxes.map(x=>x.checked)));}
+try{const saved=JSON.parse(localStorage.getItem('mig-checklist')||'[]');boxes.forEach((x,i)=>x.checked=!!saved[i]);}catch(e){}
+boxes.forEach(x=>x.addEventListener('change',render));
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);render();});
+document.getElementById('all').addEventListener('click',()=>{boxes.forEach(x=>x.checked=true);render();});
+render();
+</script>
+</body>
+</html>
