@@ -16,7 +16,10 @@ The public website is the first part of a larger effort to build a functional or
 ## Current project structure
 
 - `index.html` — MIG public website.
-- `platform/index.html` — MIG Workspace organisational platform preview.
+- `platform/index.html` — MIG Workspace with Firebase-protected administrator sign-in.
+- `firebase-config.js` — Firebase Web App configuration placeholders.
+- `firebase-auth.js` — Email/password, Google and phone authentication with administrator allowlisting.
+- `firestore.rules` — Firestore rules that deny access by default and restrict internal data to active admins.
 - `mig-launch-checklist/index.html` — interactive project launch checklist.
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
 - `netlify.toml` — Netlify publish configuration.
@@ -41,7 +44,16 @@ The workflow publishes static files only; it does not require secrets or externa
 
 ## MIG Workspace
 
-Open `platform/` from the website to use the organisational workspace preview. It includes a dashboard, project register, department directory, records register, reports, CSV export, and JSON backup/restore. The preview stores data in the current browser only; it does not yet provide accounts, cloud synchronisation, or shared team access.
+Open `platform/` from the website to reach the MIG administrator workspace. Sign-in supports email/password, Google and phone OTP. Authentication alone does not grant admin access: a trusted operator must manually create `admins/{AUTH_UID}` in Firestore with `active: true`. The current dashboard records still use browser local storage; Firestore data synchronisation is a separate implementation step. Do not enter confidential information until that migration is complete.
+
+### Firebase setup
+
+1. Replace the `YOUR_...` values in `firebase-config.js` with the Firebase Web App configuration.
+2. In Firebase Authentication, enable Email/Password, Google and Phone providers; add your website host to authorised domains.
+3. Create the Firestore database and publish `firestore.rules`.
+4. Create the first admin account using one of the enabled providers, then copy the UID shown on the access-denied screen.
+5. In Firestore, create a document in the `admins` collection with the document ID equal to that UID and the boolean field `active: true`.
+6. Never allow client-side registration to assign admin roles. Do not publish service-account credentials or private keys.
 
 ## Focus areas
 
