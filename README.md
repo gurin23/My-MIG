@@ -2,37 +2,41 @@
 
 **Building technology. Creating solutions. Shaping the future.**
 
-This repository contains the MIG public website.
+MIG is an early-stage, pre-incorporation technology project exploring practical software, useful digital products, and technology-led learning.
 
 ## Project status
 
-MIG is an early-stage, pre-incorporation technology project. The website introduces the group's direction, focus areas, values and founding archive.
+The public website is the first part of a larger effort to build a functional organisational platform. The current implementation intentionally uses lightweight HTML, CSS, and JavaScript so it can run without a framework, build service, or paid API.
+
+## Live website
+
+- Main website: https://gurin23.github.io/My-MIG/
+- Source repository: https://github.com/gurin23/My-MIG
+
+## Current project structure
+
+- `index.html` — MIG public website.
+- `mig-launch-checklist/index.html` — interactive project launch checklist.
+- `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
+- `netlify.toml` — Netlify publish configuration.
 
 ## Run locally
 
-This is a static HTML website. No framework, package installation or build step is required.
+Open `index.html` in a browser, or start a local development server from the repository root:
 
-1. Open `index.html` in a browser, or use a local development server.
-2. Edit `index.html` to update the website.
-3. Commit and push changes to GitHub.
+```bash
+python -m http.server 8000
+```
 
-## Deploy with Netlify
+Then visit http://localhost:8000.
 
-1. Sign in to [Netlify](https://app.netlify.com/).
-2. Choose **Add new site** → **Import an existing project**.
-3. Connect GitHub and select **gurin23/My-MIG**.
-4. Use the following settings:
-   - **Branch:** `main`
-   - **Build command:** leave blank
-   - **Publish directory:** `.`
-5. Select **Deploy**. Netlify will provide a public website URL when deployment finishes.
+No package installation or build step is required.
 
-The included `netlify.toml` sets the publish directory to the repository root.
+## Deployment
 
-## Main files
+GitHub Pages deploys the repository root. Changes to the main website, checklist, or deployment workflow trigger the workflow on pushes to `main`. A manual workflow dispatch is also available.
 
-- `index.html` — MIG website.
-- `netlify.toml` — Netlify deployment configuration.
+The workflow publishes static files only; it does not require secrets or external services.
 
 ## Focus areas
 
@@ -42,6 +46,14 @@ The included `netlify.toml` sets the publish directory to the repository root.
 - Technology Innovation
 - Digital Products
 - Research & Strategy
+
+## Development principles
+
+- Preserve a clear record of project decisions.
+- Prefer useful, demonstrable functionality over placeholder features.
+- Build progressively and test changes before merging.
+- Keep the public website free of credentials and private personal data.
+- Be clear about what is a working feature and what remains planned.
 
 ## Founder
 
