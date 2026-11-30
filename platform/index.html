@@ -44,6 +44,7 @@
 <div class="modalback" id="modalBackdrop" role="dialog" aria-modal="true"><form class="modal" id="entryForm"><div class="modalhead"><h2 id="modalTitle">New item</h2><button type="button" class="circle-btn" id="modalClose">×</button></div><div class="modalbody" id="modalFields"></div><div class="modalfoot"><button type="button" class="btn" id="modalCancel">Cancel</button><button class="btn primary" type="submit">Save item</button></div></form></div><div class="toast" id="toast" role="status"></div>
 <script>
 const KEY='mig-workspace-v2';
+const LEGACY_KEY='mig-workspace-v1';
 const seed={projects:[
 {id:'p1',name:'MIG Data Sub',description:'A digital platform concept for data subscriptions and reseller workflows.',status:'In progress',priority:'High',progress:38,department:'Product & Engineering'},
 {id:'p2',name:'MIG School AI',description:'An education-focused platform concept for guided learning and school support.',status:'Planned',priority:'High',progress:12,department:'Education & Learning'},
@@ -66,7 +67,7 @@ reports:[
 activity:[{icon:'▦',title:'MIG Data Sub added to the project portfolio',time:'Sample activity · 26 Nov'},{icon:'▤',title:'Founding direction recorded',time:'Sample activity · 26 Nov'},{icon:'⌘',title:'Department structure outlined',time:'Sample activity · 24 Nov'}]};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.projects&&d?.departments&&d?.records&&d?.reports)return d}catch(e){}return structuredClone(seed)})();
+let data=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY));if(d?.projects&&d?.departments&&d?.records&&d?.reports)return d}catch(e){}return structuredClone(seed)})();
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 function nav(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));render();window.scrollTo({top:0,behavior:'smooth'})}
