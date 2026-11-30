@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelfAdminRecord(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isActiveAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    // A user may read only their own admin marker so the app can check access.
+    // Admin markers must be provisioned manually in the Firebase Console or by
+    // a trusted server. Client-side users can never grant themselves admin access.
+    match /admins/{uid} {
+      allow get: if isSelfAdminRecord(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Public website content can be read only when explicitly published.
+    match /publicContent/{document=**} {
+      allow read: if resource.data.published == true;
+      allow create, update, delete: if isActiveAdmin();
+    }
+
+    // Internal MIG records are available only to active administrators.
+    match /{collection}/{document=**} {
+      allow read, write: if isActiveAdmin()
+        && collection in [
+          'projects',
+          'departments',
+          'records',
+          'team',
+          'settings',
+          'auditLogs'
+        ];
+    }
+
+    // Deny every path not explicitly covered above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
