@@ -72,7 +72,11 @@ async function clearRecaptcha() {
 if (!firebaseReady) {
   showLogin();
   configWarning.hidden = false;
-  ["emailLogin", "googleLogin", "sendPhoneCode"].forEach((id) => {
+  document.getElementById("emailLogin").addEventListener("submit", (event) => {
+    event.preventDefault();
+    setMessage("Add the real Firebase Web App values to firebase-config.js first.");
+  });
+  ["googleLogin", "sendPhoneCode"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", (event) => {
       if (id === "emailLogin") event.preventDefault();
