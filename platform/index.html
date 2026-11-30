@@ -11,10 +11,66 @@
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}}
 @media(max-width:720px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:248px;transition:left .22s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.topbar{height:66px}.content{padding-top:25px}.pagehead{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr 1fr}.quickgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.stats{gap:9px}.stat{padding:14px}.statnum{font-size:26px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formfield.full{grid-column:auto}.status{font-size:0}.status .dot{width:7px;height:7px}.quickgrid{grid-template-columns:1fr 1fr}}
+
+#authGate{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#28234b 0,transparent 52%),#090e1b}
+.auth-card{width:min(460px,100%);border:1px solid #2b3953;background:linear-gradient(155deg,#151f33,#0f1727);border-radius:22px;padding:clamp(22px,5vw,34px);box-shadow:0 28px 90px #0007}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.auth-brand .logo{flex:none}
+.auth-card h1{font-size:27px;letter-spacing:-.04em;margin:0 0 7px}.auth-sub{color:#9eacc2;font-size:13px;margin:0 0 22px}
+.auth-field{display:grid;gap:7px;margin:13px 0}.auth-field label{font-size:12px;color:#b5c1d3}.auth-field input{width:100%;background:#0b1424;border:1px solid #2b3953;border-radius:10px;color:#f3f6fc;padding:12px 13px;outline:none}.auth-field input:focus{border-color:#a98af3;box-shadow:0 0 0 3px #a98af31b}
+.auth-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #34435d;background:#1a263b;color:#f3f6fc;border-radius:11px;padding:12px 14px;font-weight:700;margin-top:10px;cursor:pointer}.auth-button:hover{border-color:#8b79c2;background:#202d45}.auth-button.primary{background:linear-gradient(135deg,#cbb0ff,#9d89eb);border-color:transparent;color:#171126}.auth-button:disabled{opacity:.55;cursor:not-allowed}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#75849d;font-size:10px;letter-spacing:.13em;margin:18px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#2b3953;flex:1}
+.google-mark{width:19px;height:19px;flex:none}.auth-note{font-size:11px;color:#8796ad;line-height:1.6;margin:18px 0 0}.auth-message{font-size:12px;line-height:1.5;color:#f2c58a;margin-top:12px;min-height:18px}.auth-denied{display:none}.auth-denied code{display:block;overflow-wrap:anywhere;background:#0b1424;padding:10px;border-radius:8px;color:#cbb0ff;margin:8px 0}
+#app-shell{display:none}
+#adminSignOut{font-size:11px;padding:8px 11px}
+@media(max-width:480px){.auth-card{padding:22px}.auth-card h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<section id="authGate" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo">M</span><span><strong style="display:block;letter-spacing:.1em">MIG ADMINISTRATION</strong><small style="color:#9eacc2;font-size:10px;letter-spacing:.12em">MODERN INNOVATION GROUP</small></span></div>
+    <div id="authLogin">
+      <div class="eyebrow">RESTRICTED ACCESS</div>
+      <h1 id="authTitle">Administrator sign in</h1>
+      <p class="auth-sub">Sign in with an authorised MIG administrator account.</p>
+      <form id="emailLogin">
+        <div class="auth-field"><label for="adminEmail">Email address</label><input id="adminEmail" type="email" autocomplete="username" placeholder="name@example.com" required></div>
+        <div class="auth-field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <button class="auth-button primary" type="submit">Sign in securely</button>
+      </form>
+      <div class="auth-divider">OR CONTINUE WITH</div>
+      <button class="auth-button" id="googleLogin" type="button">
+        <svg class="google-mark" viewBox="0 0 48 48" aria-label="Google logo" role="img">
+          <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4.1 6v5h6.6c3.9-3.6 6.1-8.9 6.1-14.7z"/>
+          <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2C9.2 39.5 16 44 24 44z"/>
+          <path fill="#FBBC05" d="M12.6 27.7c-.4-1.2-.7-2.4-.7-3.7s.2-2.5.7-3.7v-5.2H5.8C4.4 17.9 3.6 20.9 3.6 24s.8 6.1 2.2 8.9l6.8-5.2z"/>
+          <path fill="#EA4335" d="M24 9.6c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 3.6 29.5 1.6 24 1.6 16 1.6 9.2 6.1 5.8 13.1l6.8 5.2C14.2 13.2 18.7 9.6 24 9.6z"/>
+        </svg>
+        Continue with Google
+      </button>
+      <div class="auth-field" style="margin-top:18px"><label for="adminPhone">Phone number (include country code)</label><input id="adminPhone" type="tel" autocomplete="tel" placeholder="+2348012345678"></div>
+      <div id="recaptcha-container"></div>
+      <button class="auth-button" id="sendPhoneCode" type="button"><span aria-hidden="true">▣</span> Continue with phone</button>
+      <div id="otpArea" hidden>
+        <div class="auth-field"><label for="phoneCode">SMS verification code</label><input id="phoneCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the 6-digit code"></div>
+        <button class="auth-button primary" id="verifyPhoneCode" type="button">Verify phone number</button>
+      </div>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-note">Signing in does not automatically grant administrator access. MIG must separately authorise your account. Phone sign-in uses SMS verification and may be subject to Firebase quotas or charges.</p>
+    </div>
+    <div class="auth-denied" id="accessDenied">
+      <div class="eyebrow">ACCOUNT NOT AUTHORISED</div>
+      <h1>Access is not enabled</h1>
+      <p class="auth-sub">Your identity was verified, but this account is not on the MIG administrator allowlist.</p>
+      <p class="auth-note">To provision the first administrator, copy this Firebase Auth user UID and add a document with this exact ID under the <strong>admins</strong> collection in Firestore. Set <code>active</code> to <code>true</code>. Do this only for an account you control.</p>
+      <code id="pendingUid"></code>
+      <button class="auth-button" id="copyUid" type="button">Copy administrator UID</button>
+      <button class="auth-button" id="deniedSignOut" type="button">Sign out</button>
+    </div>
+    <p class="auth-note" id="configWarning" hidden>Firebase configuration is still using placeholders. Replace the values in <code>firebase-config.js</code> before testing sign-in.</p>
+  </div>
+</section>
+<div class="shell" id="app-shell">
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="../"><span class="logo">M</span><span><strong>MIG WORKSPACE</strong><small>MODERN INNOVATION GROUP</small></span></a>
   <div class="navlabel">WORKSPACE</div>
@@ -30,7 +86,7 @@
   <div class="sidebottom"><div class="workspace-chip"><small>Workspace status</small><strong>Founding workspace · Local</strong><small style="margin-top:5px">Your data stays in this browser.</small></div><div style="padding:8px 12px;color:#71819a;font-size:10px">MIG WORKSPACE · PREVIEW 0.1</div></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="topright"><button class="btn ghost mobilemenu" id="menuBtn">☰</button><div class="crumb">MIG / <b id="crumb">Overview</b></div></div><div class="topright"><span class="status"><i class="dot"></i> Local workspace</span><div class="avatar">M</div></div></header>
+<header class="topbar"><div class="topright"><button class="btn ghost mobilemenu" id="menuBtn">☰</button><div class="crumb">MIG / <b id="crumb">Overview</b></div></div><div class="topright"><span class="status"><i class="dot"></i> Local workspace</span><button class="btn ghost" id="adminSignOut" type="button">Sign out</button><div class="avatar" id="adminAvatar">M</div></div></header>
 <div class="content" id="view"></div>
 </main>
 </div>
@@ -125,4 +181,5 @@ function exportReport(){const lines=[['Project ID','Name','Department','Owner','
 document.getElementById('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.projects)||!Array.isArray(x.departments)||!Array.isArray(x.records))throw Error();db=x;save();render();toast('Backup restored')}catch(err){toast('That backup file is not valid')}e.target.value=''});
 render();
 </script>
+<script type="module" src="../firebase-auth.js"></script>
 </body></html>
