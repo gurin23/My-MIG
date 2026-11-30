@@ -1,11 +1,10 @@
-name: Deploy MIG Launch Checklist to GitHub Pages
+name: Deploy MIG Website and Workspace to GitHub Pages
 
 on:
   push:
     branches: ["main"]
     paths:
-      - "mig-launch-checklist/**"
-      - ".github/workflows/pages.yml"
+      - "**"
   workflow_dispatch:
 
 permissions:
@@ -32,10 +31,10 @@ jobs:
         with:
           enablement: true
 
-      - name: Upload website files
+      - name: Upload complete MIG website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./mig-launch-checklist"
+          path: "."
 
       - name: Deploy to GitHub Pages
         id: deployment
