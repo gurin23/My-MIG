@@ -16,6 +16,7 @@ The public website is the first part of a larger effort to build a functional or
 ## Current project structure
 
 - `index.html` — MIG public website.
+- `platform/index.html` — MIG Workspace organisational platform preview.
 - `mig-launch-checklist/index.html` — interactive project launch checklist.
 - `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
 - `netlify.toml` — Netlify publish configuration.
@@ -34,9 +35,13 @@ No package installation or build step is required.
 
 ## Deployment
 
-GitHub Pages deploys the repository root. Changes to the main website, checklist, or deployment workflow trigger the workflow on pushes to `main`. A manual workflow dispatch is also available.
+GitHub Pages deploys the repository root. Changes to the main website, workspace, checklist, or deployment workflow trigger the workflow on pushes to `main`. A manual workflow dispatch is also available.
 
 The workflow publishes static files only; it does not require secrets or external services.
+
+## MIG Workspace
+
+Open `platform/` from the website to use the organisational workspace preview. It includes a dashboard, project register, department directory, records register, reports, CSV export, and JSON backup/restore. The preview stores data in the current browser only; it does not yet provide accounts, cloud synchronisation, or shared team access.
 
 ## Focus areas
 
