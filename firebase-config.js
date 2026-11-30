@@ -16,9 +16,11 @@ export const firebaseConfig = {
   measurementId: "YOUR_MEASUREMENT_ID"
 };
 
-export const firebaseReady = Object.values(firebaseConfig)
-  .filter((value) => value !== firebaseConfig.measurementId)
-  .every((value) => typeof value === "string" && value.length > 0 && !value.startsWith("YOUR_"));
+const requiredConfigFields = ["apiKey", "authDomain", "projectId", "appId"];
+export const firebaseReady = requiredConfigFields.every((key) => {
+  const value = firebaseConfig[key];
+  return typeof value === "string" && value.length > 0 && !value.startsWith("YOUR_");
+});
 
 export const app = firebaseReady ? initializeApp(firebaseConfig) : null;
 export const auth = app ? getAuth(app) : null;
